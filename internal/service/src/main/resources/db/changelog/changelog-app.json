@@ -1,0 +1,8 @@
+{
+    "comment": "own-app 自建表聚合入口: schema 在前、data 在后(CLAUDE.md Liquibase 规范 3)",
+    "databaseChangeLog": [
+        {"include": {"file": "db/changelog/schema/changelog-balance.json"}},
+        {"include": {"file": "db/changelog/schema/changelog-bill.json"}},
+        {"include": {"file": "db/changelog/data/changelog-balance.json"}}
+    ]
+}

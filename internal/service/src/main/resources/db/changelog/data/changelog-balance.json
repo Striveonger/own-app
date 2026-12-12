@@ -5,19 +5,63 @@
                 "id": "insert-balance-default-data",
                 "author": "Mr.Lee",
                 "context": "dev, test, prod",
+                "preConditions": [
+                    {
+                        "onFail": "MARK_RAN",
+                        "sqlCheck": {
+                            "expectedResult": "0",
+                            "sql": "SELECT COUNT(*) FROM t_balance WHERE id=1375422021030117384"
+                        }
+                    }
+                ],
                 "labels": "balance",
                 "changes": [
                     {
                         "insert": {
                             "tableName": "t_balance",
                             "columns": [
-                                {"column": {"name": "id", "valueNumeric": 1}},
-                                {"column": {"name": "account_id", "value": "A"}},
-                                {"column": {"name": "balance", "valueNumeric": 100000}},
-                                {"column": {"name": "version", "valueNumeric": 0}},
-                                {"column": {"name": "create_time", "valueComputed": "CURRENT_TIMESTAMP"}},
-                                {"column": {"name": "update_time", "valueComputed": "CURRENT_TIMESTAMP"}},
-                                {"column": {"name": "deleted", "valueNumeric": 0}}
+                                {
+                                    "column": {
+                                        "name": "id",
+                                        "valueNumeric": 1375422021030117384
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "account_id",
+                                        "value": "A"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "balance",
+                                        "valueNumeric": 100000
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "version",
+                                        "valueNumeric": 0
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "create_time",
+                                        "valueComputed": "CURRENT_TIMESTAMP"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "update_time",
+                                        "valueComputed": "CURRENT_TIMESTAMP"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "deleted",
+                                        "valueNumeric": 0
+                                    }
+                                }
                             ]
                         }
                     },
@@ -25,17 +69,53 @@
                         "insert": {
                             "tableName": "t_balance",
                             "columns": [
-                                {"column": {"name": "id", "valueNumeric": 2}},
-                                {"column": {"name": "account_id", "value": "B"}},
-                                {"column": {"name": "balance", "valueNumeric": 50000}},
-                                {"column": {"name": "version", "valueNumeric": 0}},
-                                {"column": {"name": "create_time", "valueComputed": "CURRENT_TIMESTAMP"}},
-                                {"column": {"name": "update_time", "valueComputed": "CURRENT_TIMESTAMP"}},
-                                {"column": {"name": "deleted", "valueNumeric": 0}}
+                                {
+                                    "column": {
+                                        "name": "id",
+                                        "valueNumeric": 1375422021030117385
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "account_id",
+                                        "value": "B"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "balance",
+                                        "valueNumeric": 50000
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "version",
+                                        "valueNumeric": 0
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "create_time",
+                                        "valueComputed": "CURRENT_TIMESTAMP"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "update_time",
+                                        "valueComputed": "CURRENT_TIMESTAMP"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "deleted",
+                                        "valueNumeric": 0
+                                    }
+                                }
                             ]
                         }
                     }
-                ]
+                ],
+                "comment": "转账实验演示账户: A=1000元 / B=500元 (id 为 own-leaf 雪花 ID, 业务侧按 account_id 取数)"
             }
         }
     ]

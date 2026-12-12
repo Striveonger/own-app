@@ -113,6 +113,8 @@
 | `data/sql/changelog-balance.sql` | 余额初始化 SQL（A=100000分, B=50000分） |
 
 > 同时需更新 `changelog-root.yaml`，加入新的 include 引用。
+>
+> **实际落地修正(2026-12-11)**：① 本项目的表文件改为聚合入口 `changelog-app.json`(schema 前 data 后),root 只留 3 段;② 未新增 `data/sql/changelog-balance.sql`,余额初始化直接用 `insert` + `sqlCheck` 幂等前置;③ **不再自带 `data/changelog-alloc.json` + `data/sql/`** —— `t_alloc` 建表与 `DEFAULT_SEQ` 号段种子已回灌到 own-leaf(随 `changelog/changelog-leaf.json` 一条 include 落库),本项目不再重复维护;④ 审计列 `create_by`/`update_by` 按 own-commons 口径取 `VARCHAR(50)` 且排在 `create_time` 前。
 
 ### 6.2 Java 代码（后续实现阶段）
 

@@ -60,6 +60,20 @@
                                 },
                                 {
                                     "column": {
+                                        "name": "create_by",
+                                        "type": "VARCHAR(50)",
+                                        "remarks": "创建人"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "update_by",
+                                        "type": "VARCHAR(50)",
+                                        "remarks": "更新人"
+                                    }
+                                },
+                                {
+                                    "column": {
                                         "name": "create_time",
                                         "type": "TIMESTAMP",
                                         "defaultValueComputed": "CURRENT_TIMESTAMP",
@@ -72,20 +86,6 @@
                                         "type": "TIMESTAMP",
                                         "defaultValueComputed": "CURRENT_TIMESTAMP",
                                         "remarks": "更新时间"
-                                    }
-                                },
-                                {
-                                    "column": {
-                                        "name": "create_by",
-                                        "type": "VARCHAR(64)",
-                                        "remarks": "创建人"
-                                    }
-                                },
-                                {
-                                    "column": {
-                                        "name": "update_by",
-                                        "type": "VARCHAR(64)",
-                                        "remarks": "更新人"
                                     }
                                 },
                                 {
