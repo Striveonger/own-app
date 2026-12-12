@@ -40,7 +40,7 @@ public class VlogController {
             case "A" -> vlogPoolServicePlanA;
             case "B" -> vlogPoolServicePlanB;
             case "C" -> vlogPoolServicePlanC;
-            default -> throw new OwnException(ResultStatus.ACCIDENT, "plan not found");
+            default -> throw new OwnException(ResultStatus.Default.ACCIDENT, "plan not found");
         };
         var list = service.list(userId);
         return Result.success().data(list);

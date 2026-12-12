@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: "changelog-root"
+      author: "Mr.Lee"
+      context: "dev, test, prod"
+      labels: "root"
+
+  # ── ① own-commons 随 jar 发布的模块聚合入口(一条 include 建全本模块表, 勿在本项目重复建表) ──
+  # t_alloc + DEFAULT_SEQ 号段种子(0.2.0 起内置到 own-leaf, 不再需下游自带种子)
+  - include:
+      file: changelog/changelog-leaf.json
+  # t_config
+  - include:
+      file: changelog/changelog-config.json
+  # t_user / t_role / t_user_role / t_resource / t_role_resource + 内置 super-admin/user/admin 数据
+  - include:
+      file: changelog/changelog-auth.json
+
+  # ── ② 本项目自建表(t_balance / t_bill)及其初始数据 ──
+  - include:
+      file: db/changelog/changelog-app.json
+
+  # ── ③ RBAC 演示授权数据(依赖 ① 的 auth 内置数据, 必须排在其后) ──
+  - include:
+      file: db/changelog/changelog-rbac-demo.json

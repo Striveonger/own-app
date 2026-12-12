@@ -1,0 +1,9 @@
+server:
+  port: 18081
+  servlet:
+    context-path: /
+
+spring:
+  config:
+    import:
+      - file:/Users/striveonger/development/workspace/favor/own-app/internal/configs/app-config.yaml

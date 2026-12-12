@@ -1,0 +1,128 @@
+{
+    "databaseChangeLog": [
+        {
+            "changeSet": {
+                "id": "init-app-user-storage",
+                "author": "Mr.Lee",
+                "comment": "演示用户 storage001 / 存储管理员(演示) -> 角色 storage",
+                "context": "dev, test, prod",
+                "preConditions": [
+                    {
+                        "onFail": "MARK_RAN",
+                        "sqlCheck": {
+                            "expectedResult": "0",
+                            "sql": "SELECT COUNT(*) FROM t_user WHERE id='1375422021030117377'"
+                        }
+                    }
+                ],
+                "changes": [
+                    {
+                        "insert": {
+                            "tableName": "t_user",
+                            "columns": [
+                                {
+                                    "column": {
+                                        "name": "id",
+                                        "value": "1375422021030117377"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "username",
+                                        "value": "storage001"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "password",
+                                        "value": "acdd2c01c14b24c7151ebb644da41978"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "nickname",
+                                        "value": "存储管理员(演示)"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "email",
+                                        "value": "storage001@striveonger.com"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "status",
+                                        "valueNumeric": 0
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "changeSet": {
+                "id": "init-app-user-normal",
+                "author": "Mr.Lee",
+                "comment": "演示用户 normal001 / 普通用户(演示) -> 内置角色 user",
+                "context": "dev, test, prod",
+                "preConditions": [
+                    {
+                        "onFail": "MARK_RAN",
+                        "sqlCheck": {
+                            "expectedResult": "0",
+                            "sql": "SELECT COUNT(*) FROM t_user WHERE id='1375422021030117378'"
+                        }
+                    }
+                ],
+                "changes": [
+                    {
+                        "insert": {
+                            "tableName": "t_user",
+                            "columns": [
+                                {
+                                    "column": {
+                                        "name": "id",
+                                        "value": "1375422021030117378"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "username",
+                                        "value": "normal001"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "password",
+                                        "value": "5a69a8552bf47f1a5e1d67c345f0bc28"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "nickname",
+                                        "value": "普通用户(演示)"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "email",
+                                        "value": "normal001@striveonger.com"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "status",
+                                        "valueNumeric": 0
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

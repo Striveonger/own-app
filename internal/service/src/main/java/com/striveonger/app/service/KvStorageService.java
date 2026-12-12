@@ -55,7 +55,7 @@ public class KvStorageService {
         if (Objects.nonNull(item)) {
             return Result.success();
         } else {
-            return Result.status(ResultStatus.NOT_FOUND);
+            return Result.status(ResultStatus.Default.NOT_FOUND);
         }
     }
 
@@ -71,7 +71,7 @@ public class KvStorageService {
             storage.put(key, item);
             return Result.success();
         }
-        return Result.status(ResultStatus.NOT_FOUND);
+        return Result.status(ResultStatus.Default.NOT_FOUND);
     }
 
     public Result list() {
@@ -89,7 +89,7 @@ public class KvStorageService {
         if (Objects.nonNull(item)) {
             return Result.success().data(item);
         } else {
-            return Result.status(ResultStatus.NOT_FOUND);
+            return Result.status(ResultStatus.Default.NOT_FOUND);
         }
     }
 

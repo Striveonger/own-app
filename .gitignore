@@ -4,6 +4,7 @@ dist/
 node_modules/
 
 .venv/
+.codegraph/
 .traces/
 .DS_Store
 .env

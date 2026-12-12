@@ -1,0 +1,42 @@
+{
+    "databaseChangeLog": [
+        {
+            "changeSet": {
+                "id": "insert-balance-default-data",
+                "author": "Mr.Lee",
+                "context": "dev, test, prod",
+                "labels": "balance",
+                "changes": [
+                    {
+                        "insert": {
+                            "tableName": "t_balance",
+                            "columns": [
+                                {"column": {"name": "id", "valueNumeric": 1}},
+                                {"column": {"name": "account_id", "value": "A"}},
+                                {"column": {"name": "balance", "valueNumeric": 100000}},
+                                {"column": {"name": "version", "valueNumeric": 0}},
+                                {"column": {"name": "create_time", "valueComputed": "CURRENT_TIMESTAMP"}},
+                                {"column": {"name": "update_time", "valueComputed": "CURRENT_TIMESTAMP"}},
+                                {"column": {"name": "deleted", "valueNumeric": 0}}
+                            ]
+                        }
+                    },
+                    {
+                        "insert": {
+                            "tableName": "t_balance",
+                            "columns": [
+                                {"column": {"name": "id", "valueNumeric": 2}},
+                                {"column": {"name": "account_id", "value": "B"}},
+                                {"column": {"name": "balance", "valueNumeric": 50000}},
+                                {"column": {"name": "version", "valueNumeric": 0}},
+                                {"column": {"name": "create_time", "valueComputed": "CURRENT_TIMESTAMP"}},
+                                {"column": {"name": "update_time", "valueComputed": "CURRENT_TIMESTAMP"}},
+                                {"column": {"name": "deleted", "valueNumeric": 0}}
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

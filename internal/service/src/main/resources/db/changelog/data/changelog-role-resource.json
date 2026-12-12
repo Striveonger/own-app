@@ -1,0 +1,48 @@
+{
+    "databaseChangeLog": [
+        {
+            "changeSet": {
+                "id": "init-app-role-resource-storage",
+                "author": "Mr.Lee",
+                "comment": "授权 storage -> app-storage",
+                "context": "dev, test, prod",
+                "preConditions": [
+                    {
+                        "onFail": "MARK_RAN",
+                        "sqlCheck": {
+                            "expectedResult": "0",
+                            "sql": "SELECT COUNT(*) FROM t_role_resource WHERE id='1375422021030117383'"
+                        }
+                    }
+                ],
+                "changes": [
+                    {
+                        "insert": {
+                            "tableName": "t_role_resource",
+                            "columns": [
+                                {
+                                    "column": {
+                                        "name": "id",
+                                        "value": "1375422021030117383"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "role_id",
+                                        "value": "1375422021030117379"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "resource_id",
+                                        "value": "1375422021030117380"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,66 @@
+{
+    "databaseChangeLog": [
+        {
+            "changeSet": {
+                "id": "init-app-role-storage",
+                "author": "Mr.Lee",
+                "comment": "演示角色 storage, 授权资源 app-storage; data_scope=1 仅本人",
+                "context": "dev, test, prod",
+                "preConditions": [
+                    {
+                        "onFail": "MARK_RAN",
+                        "sqlCheck": {
+                            "expectedResult": "0",
+                            "sql": "SELECT COUNT(*) FROM t_role WHERE id='1375422021030117379'"
+                        }
+                    }
+                ],
+                "changes": [
+                    {
+                        "insert": {
+                            "tableName": "t_role",
+                            "columns": [
+                                {
+                                    "column": {
+                                        "name": "id",
+                                        "value": "1375422021030117379"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "code",
+                                        "value": "storage"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "name",
+                                        "value": "存储管理员"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "data_scope",
+                                        "valueNumeric": 1
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "status",
+                                        "valueNumeric": 0
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "remark",
+                                        "value": "演示角色: 持有 app-storage 资源授权"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

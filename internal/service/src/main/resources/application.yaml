@@ -6,4 +6,4 @@ server:
 spring:
   config:
     import:
-      - file:@config.folder.path@/app-config.yaml
+      - optional:file:@config.folder.path@/app-config.yaml

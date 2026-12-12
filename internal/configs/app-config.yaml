@@ -1,10 +1,11 @@
+# Logging Config
 logging:
   level:
     root: info
   file:
     path: logs
 
-
+# Server Config
 server:
   tomcat:
     max-connections: 8192        # Tomcat最大连接数，可根据服务器性能调整
@@ -13,6 +14,7 @@ server:
     min-spare-threads: 10        # 最小工作线程数
     connection-timeout: 20000    # 连接超时时间(毫秒)
 
+# Spring Config
 spring:
   servlet:
     multipart:
@@ -32,7 +34,24 @@ spring:
           model: "Qwen/Qwen3-32B"
           # model: "Qwen/Qwen3-235B-A22B"
 
+# Customize Config
 own:
+  db:
+    mapper-scan-base-package:
+      - "com.striveonger.app.mapper"
+  auth:
+    # 白名单(不含 context-path)。/api/user/login 与 /api/user/register 由 AuthFilter 内置放行
+    whites:
+      - "/api/v1/vlog/**"      # 游客可浏览
+      - "/api/v1/audio/**"
+      - "/actuator/**"
+      - "/doc.html"
+      - "/webjars/**"
+      - "/v3/api-docs/**"
+      - "/swagger-ui/**"
+      - "/favicon.ico"
+    rbac:
+      enabled: true            # 开启后按 t_resource 做接口级鉴权, 未登记 URI 仅要求登录
   app:
     storage:
       memory:
@@ -55,27 +74,35 @@ own:
         complete-rate: 4
         replay-rate: 3
 
+# Sa-Token 配置(own-auth 引入)
+sa-token:
+  token-name: Authorization
+  timeout: 2592000          # 30 天
+  active-timeout: -1
+  is-concurrent: true
+  is-share: true
+  token-style: uuid
+  is-read-header: true
+  is-read-cookie: false
+  is-log: false
+
 --- # Redisson Config
 spring:
   redis:
     redisson:
       config: |
-        # 指定 DNS 解析工厂类
-        # addressResolverGroupFactory: !<org.redisson.connection.DnsAddressResolverGroupFactory> {}
         # 线程池数量
         threads: 4
         # Netty线程池数量
         nettyThreads: 8
         singleServerConfig:
           # 基础连接信息
-          address: "redis://192.168.194.87:6379"
+          address: "redis://127.0.0.1:6379"
           password: "A123456a"
           database: 7
-        
           # 连接池配置
           connectionPoolSize: 64
           connectionMinimumIdleSize: 16
-          
           # 连接超时
           connectTimeout: 3000
           # 命令等待超时
@@ -84,3 +111,28 @@ spring:
           retryAttempts: 3
           # 命令失败重试次数
           retryInterval: 1500
+
+--- # Database Config
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/own_app?useSSL=false&serverTimezone=UTC
+    username: root
+    password: A123456a
+    hikari:
+      minimum-idle: 1
+      maximum-pool-size: 5
+      max-lifetime: 1800000
+      idle-timeout: 600000
+      test-query: "SELECT 1"
+  liquibase:
+    enabled: true
+    change-log: "classpath:db/changelog/changelog-root.yaml"
+    contexts: "dev"
+    # 当数据库(如: PostgreSQL)支持多Schema时，可指定默认Schema和Liquibase Schema
+    # default-schema: "public"
+    # liquibase-schema: "liquibase"
+    database-change-log-table: "t_database_changelog"
+    database-change-log-lock-table: "t_database_changelog_lock"
+    # 是否在每次启动时删除所有数据库表
+    drop-first: true

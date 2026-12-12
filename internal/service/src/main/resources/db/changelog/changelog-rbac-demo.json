@@ -1,0 +1,10 @@
+{
+    "comment": "own-app RBAC 演示授权数据(storage 角色 + 两个演示账号), 依赖 changelog/changelog-auth.json 已建的内置角色/用户; 必须在 auth 之后 include",
+    "databaseChangeLog": [
+        {"include": {"file": "db/changelog/data/changelog-resource.json"}},
+        {"include": {"file": "db/changelog/data/changelog-role.json"}},
+        {"include": {"file": "db/changelog/data/changelog-user.json"}},
+        {"include": {"file": "db/changelog/data/changelog-user-role.json"}},
+        {"include": {"file": "db/changelog/data/changelog-role-resource.json"}}
+    ]
+}

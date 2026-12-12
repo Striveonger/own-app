@@ -94,7 +94,7 @@ public class AudioController {
                 log.error("play audio error", e);
             }
         }
-        throw new OwnException(ResultStatus.NOT_FOUND);
+        throw new OwnException(ResultStatus.Default.NOT_FOUND);
     }
 
 }

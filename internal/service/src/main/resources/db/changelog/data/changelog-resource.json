@@ -1,0 +1,66 @@
+{
+    "databaseChangeLog": [
+        {
+            "changeSet": {
+                "id": "init-app-resource-storage",
+                "author": "Mr.Lee",
+                "comment": "演示资源 app-storage -> /api/v1/storage/**",
+                "context": "dev, test, prod",
+                "preConditions": [
+                    {
+                        "onFail": "MARK_RAN",
+                        "sqlCheck": {
+                            "expectedResult": "0",
+                            "sql": "SELECT COUNT(*) FROM t_resource WHERE id='1375422021030117380'"
+                        }
+                    }
+                ],
+                "changes": [
+                    {
+                        "insert": {
+                            "tableName": "t_resource",
+                            "columns": [
+                                {
+                                    "column": {
+                                        "name": "id",
+                                        "value": "1375422021030117380"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "code",
+                                        "value": "app-storage"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "name",
+                                        "value": "记忆存储接口"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "method",
+                                        "value": "ANY"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "pattern",
+                                        "value": "/api/v1/storage/**"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "status",
+                                        "valueNumeric": 0
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

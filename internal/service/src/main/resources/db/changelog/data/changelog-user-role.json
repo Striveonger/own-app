@@ -1,0 +1,92 @@
+{
+    "databaseChangeLog": [
+        {
+            "changeSet": {
+                "id": "init-app-user-role-storage",
+                "author": "Mr.Lee",
+                "comment": "绑定 storage001 -> storage",
+                "context": "dev, test, prod",
+                "preConditions": [
+                    {
+                        "onFail": "MARK_RAN",
+                        "sqlCheck": {
+                            "expectedResult": "0",
+                            "sql": "SELECT COUNT(*) FROM t_user_role WHERE id='1375422021030117381'"
+                        }
+                    }
+                ],
+                "changes": [
+                    {
+                        "insert": {
+                            "tableName": "t_user_role",
+                            "columns": [
+                                {
+                                    "column": {
+                                        "name": "id",
+                                        "value": "1375422021030117381"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "user_id",
+                                        "value": "1375422021030117377"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "role_id",
+                                        "value": "1375422021030117379"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "changeSet": {
+                "id": "init-app-user-role-normal",
+                "author": "Mr.Lee",
+                "comment": "绑定 normal001 -> 内置 user(1364385849449381931)",
+                "context": "dev, test, prod",
+                "preConditions": [
+                    {
+                        "onFail": "MARK_RAN",
+                        "sqlCheck": {
+                            "expectedResult": "0",
+                            "sql": "SELECT COUNT(*) FROM t_user_role WHERE id='1375422021030117382'"
+                        }
+                    }
+                ],
+                "changes": [
+                    {
+                        "insert": {
+                            "tableName": "t_user_role",
+                            "columns": [
+                                {
+                                    "column": {
+                                        "name": "id",
+                                        "value": "1375422021030117382"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "user_id",
+                                        "value": "1375422021030117378"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "role_id",
+                                        "value": "1364385849449381931"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

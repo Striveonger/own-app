@@ -1,0 +1,120 @@
+{
+    "databaseChangeLog": [
+        {
+            "changeSet": {
+                "id": "create-table-bill",
+                "author": "Mr.Lee",
+                "context": "dev, test, prod",
+                "labels": "bill",
+                "changes": [
+                    {
+                        "createTable": {
+                            "tableName": "t_bill",
+                            "remarks": "账单表",
+                            "columns": [
+                                {
+                                    "column": {
+                                        "name": "id",
+                                        "type": "BIGINT",
+                                        "constraints": {
+                                            "nullable": false,
+                                            "primaryKey": true,
+                                            "primaryKeyName": "t_bill_pk"
+                                        },
+                                        "remarks": "主键（号段生成）"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "from_account",
+                                        "type": "VARCHAR(64)",
+                                        "constraints": {
+                                            "nullable": false
+                                        },
+                                        "remarks": "付款方账户ID"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "to_account",
+                                        "type": "VARCHAR(64)",
+                                        "constraints": {
+                                            "nullable": false
+                                        },
+                                        "remarks": "收款方账户ID"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "amount",
+                                        "type": "BIGINT",
+                                        "constraints": {
+                                            "nullable": false
+                                        },
+                                        "remarks": "转账金额（单位：分）"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "status",
+                                        "type": "SMALLINT",
+                                        "constraints": {
+                                            "nullable": false
+                                        },
+                                        "defaultValueNumeric": 0,
+                                        "remarks": "状态：0-处理中, 1-成功, 2-失败"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "remark",
+                                        "type": "VARCHAR(256)",
+                                        "remarks": "备注"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "create_time",
+                                        "type": "TIMESTAMP",
+                                        "defaultValueComputed": "CURRENT_TIMESTAMP",
+                                        "remarks": "创建时间"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "update_time",
+                                        "type": "TIMESTAMP",
+                                        "defaultValueComputed": "CURRENT_TIMESTAMP",
+                                        "remarks": "更新时间"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "create_by",
+                                        "type": "VARCHAR(64)",
+                                        "remarks": "创建人"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "update_by",
+                                        "type": "VARCHAR(64)",
+                                        "remarks": "更新人"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "deleted",
+                                        "type": "SMALLINT",
+                                        "defaultValueNumeric": 0,
+                                        "remarks": "删除标志(0否 1是)"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -128,7 +128,7 @@ public abstract class VlogPoolService {
             nodes.forEach(node -> list.add(Jackson.convert(node, VlogPoolService.Vlog.class)));
         } catch (IOException e) {
             log.error("load vlog pool data error...", e);
-            throw new OwnException(ResultStatus.ACCIDENT, "load vlog pool data error...");
+            throw new OwnException(ResultStatus.Default.ACCIDENT, "load vlog pool data error...");
         }
         return list;
     }
