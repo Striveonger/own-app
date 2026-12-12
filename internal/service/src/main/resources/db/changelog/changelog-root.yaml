@@ -15,6 +15,9 @@ databaseChangeLog:
   # t_user / t_role / t_user_role / t_resource / t_role_resource + 内置 super-admin/user/admin 数据
   - include:
       file: changelog/changelog-auth.json
+  # own-mocap 动作捕捉记录表
+  - include:
+      file: changelog/changelog-mocap.json
 
   # ── ② 本项目自建表(t_balance / t_bill)及其初始数据 ──
   - include:

@@ -61,6 +61,68 @@
                     }
                 ]
             }
+        },
+        {
+            "changeSet": {
+                "id": "init-app-resource-mocap",
+                "author": "Mr.Lee",
+                "comment": "动作捕捉查询接口仅供超级管理员使用",
+                "context": "dev, test, prod",
+                "preConditions": [
+                    {
+                        "onFail": "MARK_RAN",
+                        "sqlCheck": {
+                            "expectedResult": "0",
+                            "sql": "SELECT COUNT(*) FROM t_resource WHERE id='1375422021030117390'"
+                        }
+                    }
+                ],
+                "changes": [
+                    {
+                        "insert": {
+                            "tableName": "t_resource",
+                            "columns": [
+                                {
+                                    "column": {
+                                        "name": "id",
+                                        "value": "1375422021030117390"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "code",
+                                        "value": "app-mocap"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "name",
+                                        "value": "动作捕捉查询接口"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "method",
+                                        "value": "ANY"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "pattern",
+                                        "value": "/api/mocap/**"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "name": "status",
+                                        "valueNumeric": 0
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
         }
     ]
 }

@@ -39,6 +39,9 @@ own:
   db:
     mapper-scan-base-package:
       - "com.striveonger.app.mapper"
+      - "com.striveonger.common.mocap.mapper"
+  mocap:
+    enabled: true
   auth:
     # 白名单(不含 context-path)。/api/user/login 与 /api/user/register 由 AuthFilter 内置放行
     whites:

@@ -1,6 +1,7 @@
 package com.striveonger.app.web.controller;
 
 import com.striveonger.common.core.result.Result;
+import com.striveonger.common.mocap.annotation.Capture;
 import com.striveonger.app.service.KvStorageService;
 import jakarta.annotation.Resource;
 import org.slf4j.Logger;
@@ -21,6 +22,7 @@ public class MemoryStorageController {
     private KvStorageService service;
 
     @PostMapping("/api/v1/storage/{key}")
+    @Capture
     public Result save(@PathVariable String key, @RequestBody Map<String, String> data) {
         return service.save(key, data);
     }
